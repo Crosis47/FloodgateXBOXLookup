@@ -1,0 +1,6 @@
+id: floodgatexboxlookup
+name: FloodgateXBOXLookup
+main: io.github.crosis47.floodgatexboxlookup.FloodgateXboxLookupExtension
+api: 2.12.1
+version: '${project.version}'
+authors: [crosis47]

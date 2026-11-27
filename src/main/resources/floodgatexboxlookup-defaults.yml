@@ -1,0 +1,4 @@
+# Optional. When Geyser cannot resolve a Gamertag, use OpenXBL instead of PlayerDB.
+# Keep this key private. A key from OpenXBL's free plan is sufficient.
+openxbl-api-key: ''
+
