@@ -6,8 +6,6 @@
 - Added automatic configuration migration from GeyserXBOXAdd installations.
 - Added the `floodgatexboxlookup.add` permission for Gamertag adds. Existing `geyserxboxadd.add` grants also work.
 
-For upgrades, replace the old JAR and leave its configuration file in place. See the [upgrade instructions](README.md#upgrading-from-geyserxboxadd).
-
 ## 1.2.1 · GeyserXBOXAdd
 
 - Made `/fwhitelist` the single command for the enhanced add workflow.

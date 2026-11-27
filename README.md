@@ -16,10 +16,6 @@ The extension checks Geyser first. If Geyser resolves the Gamertag, it uses that
 
 Server-console testing covered Paper **1.21.11** and **26.3**. Use the Java version required by your Paper build. On older Minecraft versions, follow Geyser's ViaVersion instructions. [Geyser supported versions](https://geysermc.org/wiki/geyser/supported-versions/)
 
-### Upgrading from GeyserXBOXAdd
-
-Remove the old GeyserXBOXAdd JAR from `extensions/` or `plugins/` before starting the server with FloodgateXBOXLookup. Leave the old configuration file in place. On first start, FloodgateXBOXLookup copies it into its new data folder if the new configuration file is absent.
-
 ## Commands and permissions
 
 Enter the full Xbox Gamertag, including spaces and any `#1234` suffix. In the server console, omit the leading slash.
@@ -30,17 +26,21 @@ Enter the full Xbox Gamertag, including spaces and any `#1234` suffix. In the se
 | `/fwhitelist add <Floodgate UUID>` | `floodgate.command.fwhitelist` |
 | `/fwhitelist remove <player>` | `floodgate.command.fwhitelist` |
 
-Existing `geyserxboxadd.add` grants also allow Gamertag adds. After a successful add by Gamertag, the reply shows the XUID, Floodgate UUID, and lookup provider. [Floodgate command documentation](https://geysermc.org/wiki/floodgate/features/#whitelist-command)
+After a successful add by Gamertag, the reply shows the XUID, Floodgate UUID, and lookup provider. [Floodgate command documentation](https://geysermc.org/wiki/floodgate/features/#whitelist-command)
 
 ## Optional OpenXBL API key
 
-PlayerDB is the default fallback and requires no API key. To use OpenXBL when Geyser cannot resolve a Gamertag, create a free OpenXBL key and edit `plugins/Geyser-Spigot/extensions/floodgatexboxlookup/config.yml` after the first startup. [OpenXBL API keys](https://xbl.io/)
+PlayerDB is the default fallback and requires no API key. Even your first lookup can return `429` if Xbox Live is already throttling PlayerDB's upstream requests. PlayerDB can still serve cached profiles while uncached Gamertags hit that limit. [PlayerDB API](https://playerdb.co/) · [Xbox rate limits](https://learn.microsoft.com/en-us/gaming/gdk/docs/services/develop/best-practices/live-fine-grained-rate-limiting)
+
+A free OpenXBL key gives you another provider when Geyser cannot resolve a Gamertag and PlayerDB is throttled. With the key configured, the extension uses OpenXBL as its fallback. OpenXBL has its own request limits. [OpenXBL API keys](https://xbl.io/) · [OpenXBL limits](https://xbl.io/pricing)
+
+After the first startup, edit `plugins/Geyser-Spigot/extensions/floodgatexboxlookup/config.yml`.
 
 ```yaml
 openxbl-api-key: 'YOUR_OPENXBL_API_KEY'
 ```
 
-Save the file and restart the server. Leave the setting blank to use PlayerDB. The extension sends the Gamertag to Geyser and, if needed, to the configured fallback. Keep the API key in your server's configuration. [Geyser XUID API](https://geysermc.org/wiki/api/api.geysermc.org/global-api-web-api-xbox-controller-get-xuid-v-2/) · [PlayerDB API](https://playerdb.co/)
+Save the file and restart the server. Leave the setting blank to use PlayerDB. The extension sends the Gamertag to Geyser and, if needed, to the configured fallback. Keep the API key in your server's configuration. [Geyser XUID API](https://geysermc.org/wiki/api/api.geysermc.org/global-api-web-api-xbox-controller-get-xuid-v-2/)
 
 ## Troubleshooting
 
